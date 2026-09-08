@@ -5,6 +5,7 @@
 
 include { FASTP  } from './modules/fastp.nf'
 include { SPADES } from './modules/spades.nf'
+include { QUAST  } from './modules/quast.nf'
 
 def parseSamplesheet(row) {
     if (!row.sample || !row.fastq_1 || !row.fastq_2) {
@@ -28,4 +29,5 @@ workflow {
 
     FASTP(ch_reads)
     SPADES(FASTP.out.reads)
+    QUAST(SPADES.out.scaffolds)
 }

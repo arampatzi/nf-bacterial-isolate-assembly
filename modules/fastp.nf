@@ -2,6 +2,7 @@ process FASTP {
     tag "$meta.id"
     label 'process_medium'
     container 'quay.io/biocontainers/fastp:1.3.6--h43da1c4_0'
+    
     publishDir(
         path: { "${params.outdir}/fastp/${meta.id}" },
         mode: 'copy'
