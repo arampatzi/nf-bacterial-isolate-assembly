@@ -1,24 +1,9 @@
 /*
- * Bacerial isolate short-read assembly and QC
+ * Bacterial isolate short-read assembly and QC
  * Pipeline: fastp -> SPAdes -> QUAST -> MultiQC
  */
 
-// Placeholder process
-process CHECK_READS {
-    tag "$meta.id"
-
-    input:
-    tuple val(meta), path(reads)
-
-    output:
-    tuple val(meta), path(reads), emit: reads
-
-    script:
-    """
-    echo "Sample: ${meta.id}"
-    ls -la ${reads}
-    """
-}
+include { FASTP } from './modules/fastp.nf'
 
 def parseSamplesheet(row) {
     if (!row.sample || !row.fastq_1 || !row.fastq_2) {
@@ -40,6 +25,5 @@ workflow {
         .splitCsv(header: true)
         .map { row -> parseSamplesheet(row) }
 
-    CHECK_READS(ch_reads)
-    CHECK_READS.out.reads.view { meta, reads -> "Checked sample: ${meta.id}" }
+    FASTP(ch_reads)
 }
