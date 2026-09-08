@@ -12,12 +12,12 @@ process QUAST {
     tuple val(meta), path(assembly)
 
     output:
-    tuple val(meta), path("quast_results"), emit: results
+    tuple val(meta), path("${meta.id}_quast"), emit: results
 
     script:
     """
     quast.py \\
-        --output-dir quast_results \\
+        --output-dir ${meta.id}_quast \\
         --threads ${task.cpus} \\
         --labels ${meta.id} \\
         ${assembly}
