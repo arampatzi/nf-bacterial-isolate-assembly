@@ -3,7 +3,8 @@
  * Pipeline: fastp -> SPAdes -> QUAST -> MultiQC
  */
 
-include { FASTP } from './modules/fastp.nf'
+include { FASTP  } from './modules/fastp.nf'
+include { SPADES } from './modules/spades.nf'
 
 def parseSamplesheet(row) {
     if (!row.sample || !row.fastq_1 || !row.fastq_2) {
@@ -26,4 +27,5 @@ workflow {
         .map { row -> parseSamplesheet(row) }
 
     FASTP(ch_reads)
+    SPADES(FASTP.out.reads)
 }
