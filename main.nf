@@ -3,9 +3,10 @@
  * Pipeline: fastp -> SPAdes -> QUAST -> MultiQC
  */
 
-include { FASTP  } from './modules/fastp.nf'
-include { SPADES } from './modules/spades.nf'
-include { QUAST  } from './modules/quast.nf'
+include { FASTP   } from './modules/fastp.nf'
+include { SPADES  } from './modules/spades.nf'
+include { QUAST   } from './modules/quast.nf'
+include { MULTIQC } from './modules/multiqc.nf'
 
 def parseSamplesheet(row) {
     if (!row.sample || !row.fastq_1 || !row.fastq_2) {
@@ -30,4 +31,11 @@ workflow {
     FASTP(ch_reads)
     SPADES(FASTP.out.reads)
     QUAST(SPADES.out.scaffolds)
+
+    ch_multiqc_input = FASTP.out.json
+        .map { meta, json -> json }
+        .mix(QUAST.out.results.map { meta, dir -> dir })
+        .collect()
+
+    MULTIQC(ch_multiqc_input)
 }
