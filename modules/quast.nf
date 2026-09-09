@@ -1,6 +1,7 @@
 process QUAST {
     tag "$meta.id"
     label 'process_low'
+    conda 'bioconda::quast=5.3.0'
     container 'quay.io/biocontainers/quast:5.3.0--py313pl5321h5ca1c30_2'
 
     publishDir(

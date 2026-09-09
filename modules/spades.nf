@@ -1,6 +1,7 @@
 process SPADES {
     tag "$meta.id"
     label 'process_high'
+    conda 'bioconda::spades=4.3.0'
     container 'quay.io/biocontainers/spades:4.3.0--hde4eca7_1'
 
     publishDir(
